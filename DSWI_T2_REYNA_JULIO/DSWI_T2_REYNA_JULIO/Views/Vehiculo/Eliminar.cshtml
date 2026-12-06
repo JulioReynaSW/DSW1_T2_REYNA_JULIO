@@ -1,0 +1,46 @@
+﻿@model DSW1_T2_REYNA_JULIO.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar vehículo";
+}
+
+<div class="container mt-4">
+
+    <h2>Eliminar vehículo</h2>
+
+    <div class="alert alert-warning">
+        ¿Estás seguro de que deseas eliminar este vehículo?
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Placa:</strong> @Model.Placa</p>
+            <p><strong>Marca:</strong> @Model.Marca</p>
+            <p><strong>Modelo:</strong> @Model.Modelo</p>
+            <p><strong>Año:</strong> @Model.Anio</p>
+            <p><strong>Precio:</strong> S/ @Model.Precio.ToString("N2")</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+
+            <form asp-action="Eliminar" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('¿Confirma que desea eliminar este vehículo?');">
+                    Confirmar eliminación
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

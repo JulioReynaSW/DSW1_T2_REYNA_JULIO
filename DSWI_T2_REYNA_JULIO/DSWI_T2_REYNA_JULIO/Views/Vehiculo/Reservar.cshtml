@@ -1,0 +1,60 @@
+﻿@model DSW1_T2_REYNA_JULIO.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Reservar vehículo";
+}
+
+<div class="container mt-4">
+
+    <h2>Reservar vehículo</h2>
+    <hr />
+
+    <div class="card">
+
+        <div class="card-header bg-primary text-white">
+            Detalles del vehículo
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>Placa:</strong> @Model.Placa</p>
+            <p><strong>Marca:</strong> @Model.Marca</p>
+            <p><strong>Modelo:</strong> @Model.Modelo</p>
+            <p><strong>Año:</strong> @Model.Anio</p>
+            <p><strong>Precio:</strong> S/ @Model.Precio.ToString("N2")</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+
+            @if (Model.Estado == "Disponible")
+            {
+                <form asp-action="ReservarConfirmar"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-success"
+                            onclick="return confirm('¿Desea confirmar la reserva de este vehículo?');">
+                        Confirmar reserva
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    Este vehículo ya no está disponible para reservar.
+                </div>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Volver
+                </a>
+            }
+
+        </div>
+    </div>
+</div>

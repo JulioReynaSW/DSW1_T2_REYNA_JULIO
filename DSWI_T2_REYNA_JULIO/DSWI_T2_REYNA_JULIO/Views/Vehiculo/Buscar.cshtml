@@ -1,0 +1,81 @@
+﻿@model IEnumerable<DSW1_T2_REYNA_JULIO.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Buscar vehículos";
+}
+
+<div class="container mt-4">
+
+    <h2>Buscar vehículos</h2>
+
+    <form asp-action="Buscar" method="get" class="d-flex gap-2 mb-3">
+
+        <input type="text"
+               name="criterio"
+               value="@ViewBag.Criterio"
+               class="form-control"
+               placeholder="Ingrese marca o modelo" />
+
+        <button type="submit" class="btn btn-primary">
+            Buscar
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+    <h5 class="mb-3">
+        Resultados para: @ViewBag.Criterio
+    </h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var vehiculo in Model)
+                    {
+                        <tr>
+                            <td>@vehiculo.Id</td>
+                            <td>@vehiculo.Placa</td>
+                            <td>@vehiculo.Marca</td>
+                            <td>@vehiculo.Modelo</td>
+                            <td>@vehiculo.Anio</td>
+                            <td>S/ @vehiculo.Precio.ToString("N2")</td>
+                            <td>@vehiculo.Estado</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No se encontraron vehículos.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

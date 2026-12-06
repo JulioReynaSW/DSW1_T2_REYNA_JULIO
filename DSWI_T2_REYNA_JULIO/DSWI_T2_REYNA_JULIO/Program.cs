@@ -1,29 +1,32 @@
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<DSW1_T2_REYNA_JULIO.Data.ConexionBD>();
+builder.Services.AddScoped<
+    DSW1_T2_REYNA_JULIO.Interfaces.IVehiculoRepository,
+    DSW1_T2_REYNA_JULIO.Repositories.VehiculoRepository>();
+builder.Services.AddScoped<
+    DSW1_T2_REYNA_JULIO.Interfaces.IVehiculoService,
+    DSW1_T2_REYNA_JULIO.Services.VehiculoService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+    pattern: "{controller=Vehiculo}/{action=Index}/{id?}");
 
 app.Run();

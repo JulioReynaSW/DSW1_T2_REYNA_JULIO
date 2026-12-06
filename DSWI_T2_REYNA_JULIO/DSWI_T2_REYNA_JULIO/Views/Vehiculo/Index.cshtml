@@ -1,0 +1,114 @@
+﻿@model IEnumerable<DSW1_T2_REYNA_JULIO.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Listado de vehículos";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Listado de vehículos</h2>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between mb-3">
+        <a asp-action="Crear" class="btn btn-primary">
+            Registrar vehículo
+        </a>
+
+        <form asp-action="Buscar" method="get" class="d-flex gap-2">
+            <input type="text"
+                   name="criterio"
+                   class="form-control"
+                   placeholder="Buscar por marca o modelo" />
+
+            <button type="submit" class="btn btn-dark">
+                Buscar
+            </button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var vehiculo in Model)
+                    {
+                        <tr>
+                            <td>@vehiculo.Id</td>
+                            <td>@vehiculo.Placa</td>
+                            <td>@vehiculo.Marca</td>
+                            <td>@vehiculo.Modelo</td>
+                            <td>@vehiculo.Anio</td>
+                            <td>S/ @vehiculo.Precio.ToString("N2")</td>
+                            <td>@vehiculo.Estado</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <a asp-action="Editar"
+                                       asp-route-id="@vehiculo.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Eliminar"
+                                       asp-route-id="@vehiculo.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                    @if (vehiculo.Estado == "Disponible")
+                                    {
+                                        <a asp-action="Reservar"
+                                           asp-route-id="@vehiculo.Id"
+                                           class="btn btn-success btn-sm">
+                                            Reservar
+                                        </a>
+                                    }
+                                    else if (vehiculo.Estado == "Reservado")
+                                    {
+                                        <form asp-action="FinalizarReserva"
+                                              asp-route-id="@vehiculo.Id"
+                                              method="post"
+                                              onsubmit="return confirm('¿Desea finalizar esta reserva?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-secondary btn-sm">
+                                                Finalizar reserva
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            No hay vehículos registrados.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
