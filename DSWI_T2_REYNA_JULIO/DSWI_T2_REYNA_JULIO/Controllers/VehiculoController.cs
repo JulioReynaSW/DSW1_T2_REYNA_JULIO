@@ -20,6 +20,11 @@ namespace DSW1_T2_REYNA_JULIO.Controllers
             return View(vehiculos);
         }
 
+        public IEnumerable<Vehiculo> ListarVehiculos()
+        {
+            return _service.ListarAsync().GetAwaiter().GetResult();
+        }
+
         [HttpGet]
         public IActionResult Crear()
         {
@@ -79,10 +84,11 @@ namespace DSW1_T2_REYNA_JULIO.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-    
-    
+
+
         [HttpGet]
-        public async Task<IActionResult> Eliminar(int id)
+        [ActionName("Eliminar")]
+        public async Task<IActionResult> MostrarEliminar(int id)
         {
             var vehiculo = await _service.ObtenerPorIdAsync(id);
 
@@ -92,9 +98,9 @@ namespace DSW1_T2_REYNA_JULIO.Controllers
             return View(vehiculo);
         }
 
-        [HttpPost, ActionName("Eliminar")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminar(int id)
+        public async Task<IActionResult> Eliminar(int id)
         {
             var resultado = await _service.EliminarAsync(id);
 
