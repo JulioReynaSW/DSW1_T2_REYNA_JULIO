@@ -116,6 +116,17 @@ namespace DSW1_T2_REYNA_JULIO.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Detalle(int id)
+        {
+            var vehiculo = await _service.ObtenerPorIdAsync(id);
+
+            if (vehiculo == null)
+                return NotFound();
+
+            return View(vehiculo);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Reservar(int id)
         {
             var vehiculo = await _service.ObtenerPorIdAsync(id);
@@ -127,6 +138,7 @@ namespace DSW1_T2_REYNA_JULIO.Controllers
         }
 
         [HttpPost]
+        [ActionName("Reservar")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ReservarConfirmar(int id)
         {

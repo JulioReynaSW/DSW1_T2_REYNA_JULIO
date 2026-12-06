@@ -1,0 +1,45 @@
+﻿@model DSW1_T2_REYNA_JULIO.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<div class="container mt-4">
+
+    <h2>Detalle del vehículo</h2>
+    <hr />
+
+    <div class="card">
+
+        <div class="card-header bg-primary text-white">
+            Información del vehículo
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Placa:</strong> @Model.Placa</p>
+            <p><strong>Marca:</strong> @Model.Marca</p>
+            <p><strong>Modelo:</strong> @Model.Modelo</p>
+            <p><strong>Año:</strong> @Model.Anio</p>
+            <p><strong>Precio:</strong> S/ @Model.Precio.ToString("N2")</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+
+            @if (Model.Estado == "Disponible")
+            {
+                <a asp-action="Reservar"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Reservar vehículo
+                </a>
+            }
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Volver al listado
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
